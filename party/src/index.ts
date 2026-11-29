@@ -2,6 +2,7 @@
  * Doodle Arcade game server. One PartyServer Durable Object per room:
  *   /parties/imposter-room/<CODE>  → ImposterRoom (below)
  *   /parties/chess-room/<CODE>     → ChessRoom (./chess-room.ts)
+ *   /parties/drop-room/<CODE>      → DropRoom (./drop-room.ts)
  *
  * ImposterRoom is a thin adapter around the pure reducer in
  * src/shared/game-machine.ts:
@@ -35,6 +36,7 @@ import {
 } from "../../src/shared/protocol";
 
 import { ChessRoom } from "./chess-room";
+import { DropRoom } from "./drop-room";
 import {
   allowMessage,
   FRESH,
@@ -44,11 +46,12 @@ import {
   type ConnState,
 } from "./room-utils";
 
-export { ChessRoom };
+export { ChessRoom, DropRoom };
 
 type Env = {
   ImposterRoom: DurableObjectNamespace;
   ChessRoom: DurableObjectNamespace;
+  DropRoom: DurableObjectNamespace;
 };
 
 const STORAGE_KEY = "room";

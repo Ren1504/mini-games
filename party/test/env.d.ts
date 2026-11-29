@@ -5,6 +5,7 @@ declare namespace Cloudflare {
   interface Env {
     ImposterRoom: DurableObjectNamespace;
     ChessRoom: DurableObjectNamespace;
+    DropRoom: DurableObjectNamespace;
   }
   interface GlobalProps {
     mainModule: typeof import("../src/index");
