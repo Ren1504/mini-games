@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { DoodleAvatar } from "@/components/sketch/DoodleAvatar";
 import { SketchBox } from "@/components/sketch/SketchBox";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
@@ -27,17 +27,6 @@ export function formatClock(ms: number): string {
   if (clamped < 20_000)
     return `${m}:${s}.${Math.floor((clamped % 1000) / 100)}`;
   return `${m}:${s}`;
-}
-
-/** Re-renders ~10×/s while `active`, returning Date.now(). */
-export function useNow(active: boolean): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!active) return;
-    const id = window.setInterval(() => setNow(Date.now()), 100);
-    return () => window.clearInterval(id);
-  }, [active]);
-  return now;
 }
 
 const OUTCOME_TEXT: Record<ChessOutcome, string> = {
@@ -205,42 +194,6 @@ export function PlayerCard({
         >
           {formatClock(clockMs)}
         </SketchBox>
-      )}
-    </div>
-  );
-}
-
-/** A player in the waiting room (colors aren't decided yet). */
-export function LobbyPlayer({
-  player,
-  isYou,
-  serverNow,
-}: {
-  player: ChessPlayer;
-  isYou: boolean;
-  serverNow: number;
-}) {
-  const awaySeconds =
-    player.awayUntil != null
-      ? Math.max(0, Math.ceil((player.awayUntil - serverNow) / 1000))
-      : null;
-  return (
-    <div className="flex min-h-14 items-center gap-3 border-b border-[var(--rule-line)] py-1">
-      <DoodleAvatar
-        avatar={player.avatar}
-        size={40}
-        crown={player.isHost}
-        faded={!player.connected}
-      />
-      <span className="min-w-0 flex-1 truncate font-hand text-2xl">
-        {player.name}
-        {isYou && <span className="text-sketch"> (you)</span>}
-        <span className="sr-only">{player.isHost ? ", host" : ""}</span>
-      </span>
-      {awaySeconds !== null && (
-        <span className="shrink-0 font-note text-lg text-crayon-orange">
-          reconnecting… {awaySeconds}s
-        </span>
       )}
     </div>
   );

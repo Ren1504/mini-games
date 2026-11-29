@@ -20,6 +20,7 @@ import {
   parseMe,
   type Identity,
 } from "@/components/room/identity";
+import { LobbyPlayer } from "@/components/room/LobbyPlayer";
 import { RoomCodeNote } from "@/components/room/RoomCodeNote";
 import {
   Centered,
@@ -32,6 +33,7 @@ import {
 import { HandLettered } from "@/components/sketch/HandLettered";
 import { SketchBox } from "@/components/sketch/SketchBox";
 import { SketchButton } from "@/components/sketch/SketchButton";
+import { useNow } from "@/hooks/useNow";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
 import { duration, spring } from "@/lib/motion";
@@ -56,14 +58,7 @@ import {
   type ChessRoomApi,
   type ChessRoomError,
 } from "../useChessRoom";
-import {
-  COLOR_NAME,
-  LobbyPlayer,
-  MoveList,
-  PlayerCard,
-  resultHeadline,
-  useNow,
-} from "./parts";
+import { COLOR_NAME, MoveList, PlayerCard, resultHeadline } from "./parts";
 
 const ROOM_PATH = "/games/chess/room";
 

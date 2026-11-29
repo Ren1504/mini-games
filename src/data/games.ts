@@ -21,7 +21,7 @@ export type ThumbnailKey =
   | "whack"
   | "dots"
   | "sudoku"
-  | "connect-four"
+  | "doodle-drop"
   | "word-search"
   | "checkers"
   | "chess"
@@ -356,24 +356,26 @@ export const games: readonly Game[] = [
   },
   {
     id: "g13",
-    slug: "connect-four",
-    title: "Connect Four",
+    slug: "doodle-drop",
+    title: "Doodle Drop",
     category: "board",
     difficulty: 2,
-    players: { min: 1, max: 2 },
+    players: { min: 2, max: 2 },
     avgMinutes: 5,
     description:
-      "Drop discs into the grid and line up four before your rival does.",
+      "Drop buttons into pencil-drawn jars and line up four before your friend does. Play online.",
     howToPlay: [
-      "Take turns dropping a disc into a column.",
-      "Discs fall to the lowest empty space.",
-      "Four in a row, across, down or diagonal, wins.",
+      "Host a room and send your friend the invite link.",
+      "Take turns dropping a button into one of seven jars.",
+      "Four of your buttons in a line, across, up or diagonal, wins.",
+      "Stay within the turn timer if the host set one, or you lose the game.",
     ],
     controls: [
-      { keys: ["←", "→"], action: "Pick a column" },
+      { keys: ["Click", "Tap"], action: "Drop into a jar" },
+      { keys: ["←", "→"], action: "Pick a jar" },
       { keys: ["Enter"], action: "Drop" },
     ],
-    thumbnail: "connect-four",
+    thumbnail: "doodle-drop",
     isNew: true,
     isFeatured: false,
     plays: 15420,

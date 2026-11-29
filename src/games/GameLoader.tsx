@@ -28,6 +28,10 @@ export const gameLoaders: Record<string, ComponentType> = {
     () => import("./chess/ChessHostJoin").then((m) => m.ChessHostJoin),
     { loading: Loading },
   ),
+  "doodle-drop": dynamic(
+    () => import("./doodle-drop/DropHostJoin").then((m) => m.DropHostJoin),
+    { loading: Loading },
+  ),
   imposter: dynamic(
     () => import("./imposter/ImposterHostJoin").then((m) => m.ImposterHostJoin),
     { loading: Loading },

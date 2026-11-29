@@ -864,74 +864,60 @@ function Sudoku() {
     </>
   );
 }
-function ConnectFour() {
-  const filled: Record<string, string> = {
-    "0-3": crayon.red,
-    "1-3": crayon.yellow,
-    "1-2": crayon.red,
-    "2-3": crayon.yellow,
-    "3-3": crayon.red,
-    "2-2": crayon.yellow,
-  };
+function DoodleDrop() {
+  // Buttons in four jars, bottom up; the last purple one drops on hover.
+  const jars = ["pgp", "gpg", "ggp", "pp"];
+  const button = (x: number, y: number, side: string, seed: number) => (
+    <g key={seed}>
+      <RCircle
+        cx={x}
+        cy={y}
+        d={19}
+        seed={seed}
+        fill={side === "p" ? crayon.purple : crayon.green}
+        fillStyle="hachure"
+        hachureGap={2.5}
+        strokeWidth={1.6}
+      />
+      {[-3, 3].map((dx) => (
+        <circle key={dx} cx={x + dx} cy={y} r={1.5} fill={G} />
+      ))}
+    </g>
+  );
+  const jarX = (i: number) => 34 + i * 31;
   return (
     <>
       <RRect
-        x={22}
-        y={24}
-        w={116}
-        h={82}
+        x={10}
+        y={99}
+        w={140}
+        h={7}
         seed={130}
-        fill={crayon.blue}
+        fill={crayon.orange}
         fillStyle="hachure"
-        hachureGap={5}
-        strokeWidth={2.4}
+        hachureGap={3}
       />
-      {Array.from({ length: 16 }, (_, i) => {
-        const cx = i % 4;
-        const cy = Math.floor(i / 4);
-        const c = filled[`${cx}-${cy}`];
-        return (
-          <RCircle
-            key={i}
-            cx={40 + cx * 27}
-            cy={38 + cy * 19}
-            d={15}
+      {jars.map((jar, i) => (
+        <g key={i}>
+          <RPath
+            d={`M${jarX(i) - 10} 28 C${jarX(i) - 10} 33 ${jarX(i) - 13} 33 ${jarX(i) - 13} 38 L${jarX(i) - 13} 92 Q${jarX(i) - 13} 98 ${jarX(i) - 6} 98 L${jarX(i) + 6} 98 Q${jarX(i) + 13} 98 ${jarX(i) + 13} 92 L${jarX(i) + 13} 38 C${jarX(i) + 13} 33 ${jarX(i) + 10} 33 ${jarX(i) + 10} 28`}
             seed={131 + i}
-            strokeWidth={1.4}
-            fill={c ?? ink.card}
-            fillStyle={c ? "hachure" : "solid"}
-            hachureGap={2.5}
+            strokeWidth={1.8}
           />
-        );
-      })}
+          <REllipse cx={jarX(i)} cy={28} w={22} h={5} seed={136 + i} />
+          {[...jar].map((side, n) =>
+            button(jarX(i), 87 - n * 20, side, 140 + i * 4 + n),
+          )}
+        </g>
+      ))}
       <motion.g
         variants={v(
-          { y: -30, opacity: 0 },
-          { y: [-30, 0, -4, 0], opacity: 1, transition: { duration: 0.6 } },
+          { y: 0 },
+          { y: [0, 33, 29, 33], transition: { duration: 0.6 } },
         )}
       >
-        <RCircle
-          cx={121}
-          cy={95}
-          d={15}
-          seed={150}
-          fill={crayon.red}
-          fillStyle="hachure"
-          hachureGap={2.5}
-          strokeWidth={1.4}
-        />
+        {button(jarX(3), 14, "p", 158)}
       </motion.g>
-      <RPolygon
-        points={[
-          [115, 8],
-          [127, 8],
-          [121, 18],
-        ]}
-        seed={151}
-        fill={crayon.red}
-        fillStyle="solid"
-        strokeWidth={1.4}
-      />
     </>
   );
 }
@@ -1183,7 +1169,7 @@ const THUMBNAILS: Record<ThumbnailKey, ComponentType> = {
   whack: Whack,
   dots: Dots,
   sudoku: Sudoku,
-  "connect-four": ConnectFour,
+  "doodle-drop": DoodleDrop,
   "word-search": WordSearch,
   checkers: Checkers,
   chess: Chess,
