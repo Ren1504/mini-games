@@ -36,6 +36,10 @@ export const gameLoaders: Record<string, ComponentType> = {
     () => import("./imposter/ImposterHostJoin").then((m) => m.ImposterHostJoin),
     { loading: Loading },
   ),
+  "liar-liar": dynamic(
+    () => import("./liar-liar/LiarHostJoin").then((m) => m.LiarHostJoin),
+    { loading: Loading },
+  ),
   "memory-match": dynamic(
     () => import("./memory-match/MemoryMatch").then((m) => m.MemoryMatch),
     { loading: Loading },

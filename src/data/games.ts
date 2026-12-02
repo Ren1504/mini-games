@@ -25,7 +25,8 @@ export type ThumbnailKey =
   | "word-search"
   | "checkers"
   | "chess"
-  | "imposter";
+  | "imposter"
+  | "liar-liar";
 
 export type Control = { keys: readonly string[]; action: string };
 
@@ -478,6 +479,34 @@ export const games: readonly Game[] = [
     isFeatured: false,
     plays: 0,
     addedAt: "2026-11-23",
+    tags: ["Multiplayer"],
+  },
+  {
+    id: "g18",
+    slug: "liar-liar",
+    title: "Liar Liar",
+    category: "party",
+    difficulty: 2,
+    players: { min: 3, max: 10 },
+    avgMinutes: 6,
+    description:
+      "Everyone answers the same question, except one liar who secretly got a different one. Spot the answer that doesn't fit.",
+    howToPlay: [
+      "One player hosts a room and shares the code; friends join on their phones.",
+      "Everyone answers their question in 60 seconds. One player got a different question, and nobody knows who, not even them.",
+      "All the answers go up around the table. 15 seconds later the real question is revealed, and the liar finds out it's them.",
+      "Everyone defends their answer, then votes. Catch the liar to win, or the liar wins by blending in!",
+    ],
+    controls: [
+      { keys: ["Type"], action: "Write your answer" },
+      { keys: ["Done"], action: "Lock it in (or skip)" },
+      { keys: ["Tap"], action: "Vote for the liar" },
+    ],
+    thumbnail: "liar-liar",
+    isNew: true,
+    isFeatured: false,
+    plays: 0,
+    addedAt: "2026-12-02",
     tags: ["Multiplayer"],
   },
 ];

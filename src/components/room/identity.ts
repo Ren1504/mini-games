@@ -24,7 +24,7 @@ export type Identity = {
 };
 
 /** Online games with rooms; each gets its own storage keys. */
-export type RoomGame = "imposter" | "chess" | "doodle-drop";
+export type RoomGame = "imposter" | "chess" | "doodle-drop" | "liar-liar";
 
 const ME_KEY = "doodle-arcade:imposter:me";
 

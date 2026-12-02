@@ -17,6 +17,7 @@ export const playableSlugs: ReadonlySet<string> = new Set([
   "chess",
   "doodle-drop",
   "imposter",
+  "liar-liar",
   "memory-match",
 ]);
 

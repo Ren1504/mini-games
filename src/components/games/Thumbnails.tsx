@@ -1071,6 +1071,71 @@ function bubblePath(x: number, y: number, w: number, tailRight: boolean) {
   return `M${x} ${y} L${x + w} ${y} L${x + w} ${y + 20} L${tx + 4} ${y + 20} L${tip} ${y + 28} L${tx - 4} ${y + 20} L${x} ${y + 20} Z`;
 }
 
+function LiarLiar() {
+  // Three speech bubbles around a table; the odd answer wobbles on hover.
+  const seats = [
+    { x: 34, y: 62, text: "8", odd: false },
+    { x: 80, y: 30, text: "7", odd: false },
+    { x: 126, y: 62, text: "42!", odd: true },
+  ];
+  return (
+    <>
+      <REllipse
+        cx={80}
+        cy={86}
+        w={120}
+        h={30}
+        seed={170}
+        fill={crayon.orange}
+        fillStyle="hachure"
+        hachureGap={4}
+      />
+      <Text x={80} y={88} size={16}>
+        ?
+      </Text>
+      {seats.map((s, i) => (
+        <motion.g
+          key={i}
+          variants={
+            s.odd
+              ? v(
+                  { rotate: 0 },
+                  { rotate: [0, -8, 8, -4, 0], transition: loop(0.7, 0.6) },
+                )
+              : undefined
+          }
+          style={{ originX: `${s.x}px`, originY: `${s.y}px` }}
+        >
+          <RRect
+            x={s.x - 18}
+            y={s.y - 30}
+            w={36}
+            h={22}
+            seed={171 + i}
+            fill={s.odd ? crayon.pink : ink.card}
+            fillStyle={s.odd ? "hachure" : "solid"}
+            hachureGap={3}
+            strokeWidth={1.6}
+          />
+          <Text x={s.x} y={s.y - 18} size={14}>
+            {s.text}
+          </Text>
+          <RCircle
+            cx={s.x}
+            cy={s.y + 4}
+            d={20}
+            seed={175 + i}
+            fill={[crayon.blue, crayon.green, crayon.purple][i]}
+            fillStyle="hachure"
+            hachureGap={2.5}
+            strokeWidth={1.6}
+          />
+        </motion.g>
+      ))}
+    </>
+  );
+}
+
 function Imposter() {
   const player = (cx: number, seed: number) => (
     <>
@@ -1174,6 +1239,7 @@ const THUMBNAILS: Record<ThumbnailKey, ComponentType> = {
   checkers: Checkers,
   chess: Chess,
   imposter: Imposter,
+  "liar-liar": LiarLiar,
 };
 
 export const thumbnailKeys = Object.keys(THUMBNAILS) as ThumbnailKey[];

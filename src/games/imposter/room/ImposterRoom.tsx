@@ -312,7 +312,12 @@ function RoomView({
           </motion.section>
         </AnimatePresence>
         <aside>
-          <PlayerBoard state={state} youId={you.playerId} marks={marks} />
+          <PlayerBoard
+            state={state}
+            youId={you.playerId}
+            marks={marks}
+            typing={Boolean(state.round?.activeTyping)}
+          />
         </aside>
       </div>
 
