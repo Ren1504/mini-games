@@ -302,13 +302,24 @@ describe("Liar Liar helpers", () => {
     expect(long.ok).toBe(false);
   });
 
-  it("has ~120 distinct question pairs", () => {
+  it("has ~120 question pairs, each real question asked once", () => {
     expect(LIAR_QUESTIONS.length).toBeGreaterThanOrEqual(115);
-    const all = LIAR_QUESTIONS.flatMap((q) => [q.question, q.imposterQuestion]);
-    expect(new Set(all).size).toBe(all.length);
+    // The liar's plain prompts ("Name an animal") may repeat; the questions
+    // everyone answers may not.
+    const asked = LIAR_QUESTIONS.map((q) => q.question.toLowerCase());
+    expect(new Set(asked).size).toBe(asked.length);
     for (const q of LIAR_QUESTIONS) {
       expect(q.question).toMatch(/\?$/);
-      expect(q.imposterQuestion).toMatch(/\?$/);
+      expect(q.imposterQuestion.trim().length).toBeGreaterThan(3);
+      expect(q.imposterQuestion).not.toBe(q.question);
+    }
+  });
+
+  it("never lets a random number pick turn into an age under 18", () => {
+    for (const q of LIAR_QUESTIONS) {
+      if (!/\bage\b/i.test(q.question)) continue;
+      const low = Number(/between (\d+)/i.exec(q.imposterQuestion)?.[1]);
+      if (Number.isFinite(low)) expect(low).toBeGreaterThanOrEqual(18);
     }
   });
 });
