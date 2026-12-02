@@ -1,5 +1,5 @@
 {
-  // Doodle Arcade game server: Imposter, Chess and Doodle Drop rooms (Cloudflare free plan).
+  // Doodle Arcade game server: Imposter, Chess, Doodle Drop and Liar Liar rooms (Cloudflare free plan).
   // The Worker keeps its original name so its URL (and the site's
   // NEXT_PUBLIC_PARTY_HOST) stays the same.
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -16,6 +16,8 @@
       { "name": "ChessRoom", "class_name": "ChessRoom" },
       // → party "drop-room", matching DROP_PARTY_NAME in src/shared/drop/config.ts.
       { "name": "DropRoom", "class_name": "DropRoom" },
+      // → party "liar-room", matching LIAR_PARTY_NAME in src/shared/liar/config.ts.
+      { "name": "LiarRoom", "class_name": "LiarRoom" },
     ],
   },
   "migrations": [
@@ -23,6 +25,7 @@
     { "tag": "v1", "new_sqlite_classes": ["ImposterRoom"] },
     { "tag": "v2", "new_sqlite_classes": ["ChessRoom"] },
     { "tag": "v3", "new_sqlite_classes": ["DropRoom"] },
+    { "tag": "v4", "new_sqlite_classes": ["LiarRoom"] },
   ],
   "observability": { "enabled": true },
 }

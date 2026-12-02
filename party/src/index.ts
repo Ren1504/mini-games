@@ -3,6 +3,7 @@
  *   /parties/imposter-room/<CODE>  → ImposterRoom (below)
  *   /parties/chess-room/<CODE>     → ChessRoom (./chess-room.ts)
  *   /parties/drop-room/<CODE>      → DropRoom (./drop-room.ts)
+ *   /parties/liar-room/<CODE>      → LiarRoom (./liar-room.ts)
  *
  * ImposterRoom is a thin adapter around the pure reducer in
  * src/shared/game-machine.ts:
@@ -37,6 +38,7 @@ import {
 
 import { ChessRoom } from "./chess-room";
 import { DropRoom } from "./drop-room";
+import { LiarRoom } from "./liar-room";
 import {
   allowMessage,
   FRESH,
@@ -46,12 +48,13 @@ import {
   type ConnState,
 } from "./room-utils";
 
-export { ChessRoom, DropRoom };
+export { ChessRoom, DropRoom, LiarRoom };
 
 type Env = {
   ImposterRoom: DurableObjectNamespace;
   ChessRoom: DurableObjectNamespace;
   DropRoom: DurableObjectNamespace;
+  LiarRoom: DurableObjectNamespace;
 };
 
 const STORAGE_KEY = "room";
