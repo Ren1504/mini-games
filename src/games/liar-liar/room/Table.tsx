@@ -55,6 +55,7 @@ export function Table({
   const body = ordered.map((seat, i) => {
     const angle = Math.PI / 2 + (i / n) * Math.PI * 2;
     const x = 50 + Math.cos(angle) * 38;
+    // Keep in step with the table and question boxes below.
     const y = (crowded ? 53 : 55) + Math.sin(angle) * (crowded ? 39 : 34);
     const p = seat.player;
     const away = p.left || !p.connected;
@@ -165,17 +166,20 @@ export function Table({
           : "aspect-[3/4] sm:aspect-[16/10]",
       )}
     >
-      {/* The table. */}
+      {/* The table: the same centre as the ring of seats (50%, 55% or
+          53%), but small enough that every doodle and name sits outside it. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-[16%] inset-y-[24%] rounded-[50%] border-[3px] border-graphite bg-[var(--color-crayon-orange)]/15"
+        className={cn(
+          "absolute inset-x-[28%] rounded-[50%] border-[3px] border-graphite bg-[var(--color-crayon-orange)]/15 sm:inset-x-[25%]",
+          crowded ? "top-[28%] bottom-[22%]" : "top-[34%] bottom-[24%]",
+        )}
       />
+      {/* The question: a box inside the oval, centred on it. */}
       <div
         className={cn(
-          "absolute flex flex-col items-center justify-center gap-1 overflow-hidden text-center",
-          crowded
-            ? "inset-x-[27%] top-[33%] bottom-[30%]"
-            : "inset-x-[20%] top-[32%] bottom-[26%]",
+          "absolute inset-x-[33%] flex flex-col items-center justify-center gap-1 overflow-hidden text-center sm:inset-x-[31%]",
+          crowded ? "top-[35%] bottom-[29%]" : "top-[40%] bottom-[30%]",
         )}
       >
         {center(crowded)}
