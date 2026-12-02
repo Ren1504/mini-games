@@ -10,6 +10,7 @@ import { DoodleIcon } from "@/components/sketch/DoodleIcon";
 import { HandLettered } from "@/components/sketch/HandLettered";
 import { SketchBox } from "@/components/sketch/SketchBox";
 import { SketchButton } from "@/components/sketch/SketchButton";
+import { TallyMarks } from "@/games/imposter/room/panels";
 import { DoodleConfetti, SneakOff } from "@/games/imposter/room/ResultEffects";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
@@ -551,25 +552,10 @@ export function ResultPanel({ state, you, send }: PanelProps) {
     else if (result.outcome === "ESCAPED") clip("escaped");
   }, [revealed, result.outcome, clip]);
 
-  const seats: Seat[] = (
-    state.round?.playerIds ?? Object.keys(result.answers)
-  ).flatMap((id) => {
-    const p = byId.get(id);
-    if (!p) return [];
-    const votes = result.tally[id] ?? 0;
-    return [
-      {
-        player: p,
-        answer: result.answers[id] ?? null,
-        isYou: id === you.playerId,
-        note:
-          id === result.imposterId
-            ? `liar! · ${votes} vote${votes === 1 ? "" : "s"}`
-            : `${votes} vote${votes === 1 ? "" : "s"}`,
-        circled: revealed && id === result.imposterId,
-      },
-    ];
-  });
+  // Everyone dealt in, most votes first. Voting is anonymous: counts only.
+  const counted = (state.round?.playerIds ?? Object.keys(result.answers))
+    .map((id) => ({ id, votes: result.tally[id] ?? 0 }))
+    .sort((a, b) => b.votes - a.votes);
 
   return (
     <div className="flex flex-col items-center gap-6 text-center">
@@ -648,33 +634,74 @@ export function ResultPanel({ state, you, send }: PanelProps) {
                 Decided after a tie-break.
               </p>
             )}
-            <Table
-              seats={seats}
-              center={(crowded) => (
-                <div
-                  className={cn(
-                    "flex flex-col items-center",
-                    crowded && "[&>span]:text-sm sm:[&>span]:text-lg",
-                  )}
-                >
-                  <span className="font-note text-sm text-sketch sm:text-lg">
-                    Everyone got
-                  </span>
-                  <span className="font-hand text-lg leading-tight sm:text-2xl">
-                    {result.question}
-                  </span>
-                  <span className="mt-1 font-note text-sm text-crayon-red sm:text-lg">
-                    The liar got
-                  </span>
-                  <span className="font-hand text-lg leading-tight text-crayon-red sm:text-2xl">
-                    {result.imposterQuestion}
-                  </span>
-                </div>
-              )}
-            />
-            <p className="font-note text-lg text-sketch">
-              Votes are secret: only the totals are shown.
-            </p>
+            <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
+              <QuestionNote label="Everyone got" className="text-left">
+                {result.question}
+              </QuestionNote>
+              <QuestionNote
+                label="The liar got"
+                className="text-left [&>span:last-child]:text-[#b8341b]"
+              >
+                {result.imposterQuestion}
+              </QuestionNote>
+            </div>
+
+            <section
+              aria-labelledby="liar-votes-heading"
+              className="w-full max-w-xl text-left"
+            >
+              <h3
+                id="liar-votes-heading"
+                className="font-note text-2xl font-bold"
+              >
+                Votes
+              </h3>
+              <ul className="mt-2 flex flex-col">
+                {counted.map(({ id, votes }) => {
+                  const p = byId.get(id);
+                  if (!p) return null;
+                  const isLiar = id === result.imposterId;
+                  const answer = result.answers[id] ?? null;
+                  return (
+                    <li
+                      key={id}
+                      className="flex min-h-14 items-center gap-3 border-b border-[var(--rule-line)] py-1 text-lg"
+                    >
+                      <DoodleAvatar avatar={p.avatar} size={34} />
+                      <span
+                        className={cn(
+                          "w-24 shrink-0 truncate sm:w-28",
+                          isLiar && "font-bold text-crayon-red",
+                        )}
+                      >
+                        {p.name}
+                        {id === you.playerId && (
+                          <span className="text-sketch"> (you)</span>
+                        )}
+                        {isLiar && <span className="sr-only">, the liar</span>}
+                      </span>
+                      <span
+                        className={cn(
+                          "min-w-0 flex-1 font-hand text-2xl leading-tight break-words",
+                          answer === null && "text-xl text-sketch",
+                          isLiar && "text-crayon-red",
+                        )}
+                      >
+                        {answer ?? "(no answer)"}
+                      </span>
+                      <TallyMarks count={votes} seed={id} />
+                      <span className="sr-only">
+                        {votes} vote{votes === 1 ? "" : "s"}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-2 font-note text-lg text-sketch">
+                Votes are secret: nobody sees who voted for whom.
+              </p>
+            </section>
+
             {isHost ? (
               <SketchButton
                 seed="liar-play-again"

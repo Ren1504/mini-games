@@ -444,7 +444,7 @@ export function VotingPanel({ state, you, send }: PanelProps) {
  * Hand-drawn tally marks: four upright strokes and a slash per group of
  * five. Zero votes shows a small dash.
  */
-function TallyMarks({ count, seed }: { count: number; seed: string }) {
+export function TallyMarks({ count, seed }: { count: number; seed: string }) {
   const groups = Math.ceil(count / 5);
   const width = Math.max(1, groups) * 44;
   const base = [...seed].reduce((n, c) => n + c.charCodeAt(0), 0);
