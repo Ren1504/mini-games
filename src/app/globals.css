@@ -7,8 +7,8 @@
  * utility class uses it (palette.ts reads them from JS).
  */
 @theme static {
-  --color-paper: #fdfbf4;
-  --color-card: #fffdf7;
+  --color-paper: #f8f1dc;
+  --color-card: #fcf6e4;
   --color-rule: #a7c7e7;
   --color-margin: #e88b8b;
   --color-graphite: #2b2b2b;
@@ -23,8 +23,8 @@
   --color-crayon-pink: #f15bb5;
   --color-highlighter: rgb(255 241 118 / 0.7);
   --color-shadow: #2b2b2b;
-  --color-key: #f1ece0;
-  --color-footer: #f6f1df;
+  --color-key: #ece3cc;
+  --color-footer: #f1e7cc;
 
   --animate-caret: caret 1s steps(1) infinite;
   @keyframes caret {
@@ -48,9 +48,9 @@
 
 :root {
   color-scheme: light;
-  --rule-line: rgb(167 199 231 / 0.4);
+  --rule-line: rgb(167 199 231 / 0.6);
   --margin-glow: rgb(232 139 139 / 0.35);
-  --hole: #e9e4d4;
+  --hole: #e4d9bc;
   --vignette: rgb(120 100 60 / 0.07);
   --vignette-edge: rgb(90 70 40 / 0.14);
   /* Red margin line position; content starts a gutter to its right. */
