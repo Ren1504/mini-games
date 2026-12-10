@@ -2,17 +2,11 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { duration, strokeEase } from "@/lib/motion";
+import { THEME_KEY } from "@/lib/theme-script";
 
 export type Theme = "light" | "dark";
 
-export const THEME_KEY = "doodle-arcade:theme";
 const EVENT = "doodle-arcade:theme-change";
-
-/**
- * Runs inline in <head> before first paint: stored choice, else the
- * system setting. Keeps the page from flashing the wrong theme.
- */
-export const themeInitScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="light"}})();`;
 
 function read(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";

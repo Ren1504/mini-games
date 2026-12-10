@@ -269,3 +269,38 @@ input[type="search"]::-webkit-search-cancel-button {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* ── Christmas (Dec 1 – Jan 6): <html data-xmas>, set in <head> ── */
+:root[data-xmas] {
+  --color-margin: #3f9a62;
+  --margin-glow: rgb(63 154 98 / 0.3);
+  --color-highlighter: rgb(255 160 150 / 0.6);
+}
+
+:root[data-xmas][data-theme="dark"] {
+  --color-margin: #6fcf94;
+  --margin-glow: rgb(111 207 148 / 0.15);
+  --color-highlighter: rgb(255 130 120 / 0.3);
+}
+
+.snowflake {
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(240deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

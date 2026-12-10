@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { Garland, Snow } from "@/components/fx/Christmas";
 import { PaperBackground } from "@/components/paper/PaperBackground";
 import { useModalState } from "./ModalState";
 
@@ -19,6 +20,11 @@ export function NotebookPage({ children }: { children: ReactNode }) {
       inert={open || undefined}
     >
       <PaperBackground />
+      <Garland />
+      {/* Reads the route, so it streams in after prerendering. */}
+      <Suspense fallback={null}>
+        <Snow />
+      </Suspense>
       {children}
     </div>
   );

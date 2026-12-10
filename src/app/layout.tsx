@@ -13,7 +13,8 @@ import { NotebookPage } from "@/components/layout/NotebookPage";
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { SketchFilters } from "@/components/sketch/SketchFilters";
-import { themeInitScript } from "@/hooks/useTheme";
+import { themeInitScript } from "@/lib/theme-script";
+import { seasonInitScript } from "@/lib/season";
 import "./globals.css";
 
 const gochi = Gochi_Hand({
@@ -69,7 +70,11 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: themeInitScript + seasonInitScript,
+          }}
+        />
       </head>
       <body className="min-h-dvh overflow-x-hidden">
         <SketchFilters />

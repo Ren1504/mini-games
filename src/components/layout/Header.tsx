@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState, type MouseEvent } from "react";
+import { SantaHat, SnowToggle } from "@/components/fx/Christmas";
 import { useSound } from "@/components/fx/Sound";
 import { Annotate } from "@/components/sketch/Annotate";
 import { DoodleIcon } from "@/components/sketch/DoodleIcon";
@@ -31,6 +32,9 @@ function Logo() {
           popInAt={timeline.logo}
           className="block font-hand text-[clamp(1.25rem,6.6vw,2.1rem)] leading-none sm:text-5xl short:text-[2.1rem]"
         />
+      </span>
+      <span className="pointer-events-none absolute top-0 left-0 font-hand text-[clamp(1.25rem,6.6vw,2.1rem)] leading-none sm:text-5xl short:text-[2.1rem]">
+        <SantaHat />
       </span>
       <Scribble
         seed="logo-underline"
@@ -192,6 +196,7 @@ export function Header() {
           </Suspense>
         </div>
         <div className="order-2 flex shrink-0 items-center gap-1 sm:order-3 sm:gap-3">
+          <SnowToggle />
           <SoundToggle />
           <ThemeToggle />
         </div>
