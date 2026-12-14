@@ -11,7 +11,8 @@ const CLICKABLE =
 /**
  * Pencil cursor for mouse/trackpad users. The tip is the hotspot. Over
  * clickable things it tilts as if about to write. Touch devices and
- * coarse pointers keep the native cursor (the component renders nothing).
+ * coarse pointers keep the native cursor (the component renders nothing),
+ * and screens that call useNativeCursor hide it (CSS, html.native-cursor).
  */
 export function PencilCursor() {
   const enabled = useMediaQuery("(hover: hover) and (pointer: fine)");
@@ -60,7 +61,7 @@ export function PencilCursor() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[1000]"
+      className="pencil-cursor-art pointer-events-none fixed top-0 left-0 z-[1000]"
       style={{ x, y, opacity: visible ? 1 : 0 }}
     >
       <motion.svg

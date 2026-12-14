@@ -31,8 +31,10 @@ type SoundApi = {
   bonk: () => void;
   /** Short happy arpeggio for a win; starts just after a chime. */
   fanfare: () => void;
-  /** A recorded clip from public/sounds (chess check, victory, defeat). */
+  /** A recorded clip from public/sounds (chess moves, check, victory…). */
   clip: (name: ClipName) => void;
+  /** Download a clip ahead of time, so its first play isn't late. */
+  preload: (name: ClipName) => void;
 };
 
 const SoundContext = createContext<SoundApi>({
@@ -44,6 +46,7 @@ const SoundContext = createContext<SoundApi>({
   bonk: () => {},
   fanfare: () => {},
   clip: () => {},
+  preload: () => {},
 });
 
 function readEnabled(): boolean {
@@ -223,13 +226,12 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     osc.stop(now + length + 0.02);
   }, [context]);
 
-  /** Clip files, fetched and decoded once each (on first use). */
-  const clipsRef = useRef(new Map<ClipName, Promise<AudioBuffer | null>>());
-  const clip = useCallback(
+  /** Clip files by path, fetched and decoded once each. */
+  const clipsRef = useRef(new Map<string, Promise<AudioBuffer | null>>());
+  const loadClip = useCallback(
     (name: ClipName) => {
-      if (!readEnabled()) return;
-      const { src, gain: level } = sound.clips[name];
-      let buffer = clipsRef.current.get(name);
+      const { src } = sound.clips[name];
+      let buffer = clipsRef.current.get(src);
       if (!buffer) {
         buffer = fetch(src)
           .then((r) =>
@@ -239,24 +241,41 @@ export function SoundProvider({ children }: { children: ReactNode }) {
           )
           .then((data) => context().decodeAudioData(data))
           .catch(() => {
-            clipsRef.current.delete(name); // retry next time
+            clipsRef.current.delete(src); // retry next time
             return null;
           });
-        clipsRef.current.set(name, buffer);
+        clipsRef.current.set(src, buffer);
       }
-      void buffer.then(async (decoded) => {
+      return buffer;
+    },
+    [context],
+  );
+
+  const preload = useCallback(
+    (name: ClipName) => {
+      if (readEnabled()) void loadClip(name);
+    },
+    [loadClip],
+  );
+
+  const clip = useCallback(
+    (name: ClipName) => {
+      if (!readEnabled()) return;
+      const { gain: level, from, rate } = sound.clips[name];
+      void loadClip(name).then(async (decoded) => {
         if (!decoded) return;
         const ctx = context();
         if (ctx.state === "suspended") await ctx.resume();
         const src = ctx.createBufferSource();
         src.buffer = decoded;
+        src.playbackRate.value = rate;
         const gain = ctx.createGain();
         gain.gain.value = level;
         src.connect(gain).connect(ctx.destination);
-        src.start();
+        src.start(0, from);
       });
     },
-    [context],
+    [context, loadClip],
   );
 
   const rustle = useCallback(() => {
@@ -275,8 +294,18 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, [play]);
 
   const api = useMemo(
-    () => ({ enabled, toggle, rustle, tick, chime, bonk, fanfare, clip }),
-    [enabled, toggle, rustle, tick, chime, bonk, fanfare, clip],
+    () => ({
+      enabled,
+      toggle,
+      rustle,
+      tick,
+      chime,
+      bonk,
+      fanfare,
+      clip,
+      preload,
+    }),
+    [enabled, toggle, rustle, tick, chime, bonk, fanfare, clip, preload],
   );
   return <SoundContext.Provider value={api}>{children}</SoundContext.Provider>;
 }

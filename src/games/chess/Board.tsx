@@ -135,6 +135,8 @@ export function Board({
     x: number;
     y: number;
   } | null>(null);
+  /** Pressing one of my pieces: closed-hand cursor, even before it moves. */
+  const [holding, setHolding] = useState(false);
   /** The last move I made by dragging: it shouldn't slide in again. */
   const [dropped, setDropped] = useState<string | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -238,6 +240,7 @@ export function Board({
         moved: false,
         wasSelected: selected === sq,
       };
+      setHolding(true);
       if (selected !== sq) setSelected(sq);
       e.currentTarget.setPointerCapture(e.pointerId);
       return;
@@ -262,6 +265,7 @@ export function Board({
     const p = press.current;
     if (!p || p.id !== e.pointerId) return;
     press.current = null;
+    setHolding(false);
     setDrag(null);
     if (!p.moved) {
       // A plain tap on an already-selected piece puts it back down.
@@ -327,12 +331,16 @@ export function Board({
         ref={boardRef}
         role="group"
         aria-label={`Chessboard, ${COLOR_NAME[bottom]} at the bottom. Arrow keys move between squares, Enter picks up or places a piece.`}
-        className="relative grid size-full grid-cols-8 grid-rows-8 overflow-hidden rounded-sm"
+        className={cn(
+          "relative grid size-full grid-cols-8 grid-rows-8 overflow-hidden rounded-sm",
+          holding && "cursor-grabbing",
+        )}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => {
           press.current = null;
+          setHolding(false);
           setDrag(null);
         }}
         onKeyDown={onKeyDown}
@@ -373,9 +381,13 @@ export function Board({
               onClick={(e) => e.detail === 0 && activate(sq)}
               className={cn(
                 "relative outline-none focus-visible:z-20 focus-visible:ring-4 focus-visible:ring-crayon-blue focus-visible:ring-inset",
-                canMove && (mine(sq) || t)
-                  ? "cursor-pointer"
-                  : "cursor-default",
+                holding
+                  ? "cursor-grabbing"
+                  : canMove && mine(sq)
+                    ? "cursor-grab"
+                    : t
+                      ? "cursor-pointer"
+                      : "cursor-default",
               )}
             >
               {isLast && (

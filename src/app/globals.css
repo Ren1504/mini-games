@@ -222,9 +222,20 @@ body {
 
 /* ── Cursor & focus ─────────────────────────────────────────────────── */
 @media (hover: hover) and (pointer: fine) {
-  html.pencil-cursor,
-  html.pencil-cursor * {
+  html.pencil-cursor:not(.native-cursor),
+  html.pencil-cursor:not(.native-cursor) * {
     cursor: none !important;
+  }
+}
+
+/* Screens using the normal cursor (useNativeCursor, e.g. a chess game). */
+html.native-cursor .pencil-cursor-art {
+  display: none;
+}
+
+@layer base {
+  html.native-cursor :is(a, button:not(:disabled), label, select) {
+    cursor: pointer;
   }
 }
 

@@ -33,6 +33,7 @@ import {
 import { HandLettered } from "@/components/sketch/HandLettered";
 import { SketchBox } from "@/components/sketch/SketchBox";
 import { SketchButton } from "@/components/sketch/SketchButton";
+import { useNativeCursor } from "@/hooks/useNativeCursor";
 import { useNow } from "@/hooks/useNow";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
@@ -572,6 +573,8 @@ function GameView({
   const now = useNow(timed || anyoneAway);
   const serverNow = now + room.offset;
   useMoveSounds(chess, moves.length);
+  // Pieces are picked up and dragged: show the normal grab hand.
+  useNativeCursor();
 
   // Clocks start after White's first move; until then nobody's ticks.
   const clocksRunning = timed && game.moves.length > 0;
@@ -754,11 +757,14 @@ function DrawAndResign({
 }
 
 /**
- * Soft sounds as the game goes (only when sound is on): a tick for a
- * move, a rustle for a capture, the chime for check.
+ * Sounds as the game goes (only when sound is on): a wooden click for a
+ * move, a deeper one for a capture, its own sound for check.
  */
 function useMoveSounds(chess: ReturnType<typeof replay>, plies: number) {
-  const { tick, rustle, clip } = useSound();
+  const { enabled, clip, preload } = useSound();
+  useEffect(() => {
+    if (enabled) preload("move");
+  }, [enabled, preload]);
   const heard = useRef(plies);
   useEffect(() => {
     if (plies <= heard.current) return;
@@ -769,9 +775,8 @@ function useMoveSounds(chess: ReturnType<typeof replay>, plies: number) {
     if (chess.isCheckmate()) return;
     // Check sounds for both players, whoever gave it.
     if (chess.isCheck()) clip("check");
-    else if (last.captured) rustle();
-    else tick();
-  }, [plies, chess, clip, rustle, tick]);
+    else clip(last.captured ? "capture" : "move");
+  }, [plies, chess, clip]);
 }
 
 /**

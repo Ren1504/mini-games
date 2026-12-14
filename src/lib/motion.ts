@@ -94,14 +94,23 @@ export const sound = {
   /**
    * Recorded clips in public/sounds, each with its own gain so they come
    * out about equally loud (Victory is recorded much quieter than Defeat).
+   * `from` skips silence at the start; `rate` below 1 plays it deeper.
    */
   clips: {
-    check: { src: "/sounds/chess-check.mp3", gain: 1 },
-    victory: { src: "/sounds/chess-victory.mp3", gain: 3.5 },
-    defeat: { src: "/sounds/chess-defeat.mp3", gain: 0.75 },
+    /** Wooden click; a capture is the same click, louder and deeper. */
+    move: { src: "/sounds/chess-move.mp3", gain: 0.75, from: 0.02, rate: 1 },
+    capture: {
+      src: "/sounds/chess-move.mp3",
+      gain: 1.1,
+      from: 0.02,
+      rate: 0.72,
+    },
+    check: { src: "/sounds/chess-check.mp3", gain: 1, from: 0, rate: 1 },
+    victory: { src: "/sounds/chess-victory.mp3", gain: 3.5, from: 0, rate: 1 },
+    defeat: { src: "/sounds/chess-defeat.mp3", gain: 0.75, from: 0, rate: 1 },
     /** Imposter results: everyone hears the same one. */
-    caught: { src: "/sounds/imposter-caught.mp3", gain: 1.4 },
-    escaped: { src: "/sounds/imposter-escaped.mp3", gain: 1 },
+    caught: { src: "/sounds/imposter-caught.mp3", gain: 1.4, from: 0, rate: 1 },
+    escaped: { src: "/sounds/imposter-escaped.mp3", gain: 1, from: 0, rate: 1 },
   },
   fanfare: {
     notes: [
